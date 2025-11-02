@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://cmgwardu7066f"]
+
+[ext_resource type="Script" uid="uid://dcd2dks0kij4p" path="res://Scripts/Entities/Pickup.cs" id="1_6apda"]
+
+[node name="Catalyst_Pickup" type="Area2D"]
+script = ExtResource("1_6apda")
+IsCatalyst = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+
+[node name="Node2D" type="Node2D" parent="."]

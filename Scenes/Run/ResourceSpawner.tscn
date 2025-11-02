@@ -1,0 +1,10 @@
+[gd_scene load_steps=4 format=3 uid="uid://cuk7miwwpk16l"]
+
+[ext_resource type="Script" uid="uid://bvaps8loempix" path="res://Scripts/Spawners/ResourceSpawner.cs" id="1_40q4j"]
+[ext_resource type="PackedScene" uid="uid://cga5tiomtqswj" path="res://Scenes/Entities/Pickups/DNA_Pickup.tscn" id="2_egdl2"]
+[ext_resource type="PackedScene" uid="uid://cmgwardu7066f" path="res://Scenes/Entities/Pickups/Catalyst_Pickup.tscn" id="3_nj1e6"]
+
+[node name="ResourceSpawner" type="Node2D"]
+script = ExtResource("1_40q4j")
+DnaPickupScene = ExtResource("2_egdl2")
+CatalystPickupScene = ExtResource("3_nj1e6")

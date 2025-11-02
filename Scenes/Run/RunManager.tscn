@@ -1,0 +1,22 @@
+[gd_scene load_steps=6 format=3 uid="uid://rxwwcfr35k6j"]
+
+[ext_resource type="Script" uid="uid://c118ott42i3g7" path="res://Scripts/Managers/RunManager.cs" id="1_8vj7g"]
+[ext_resource type="PackedScene" uid="uid://dg8x48j62wkyx" path="res://Scenes/Run/Player.tscn" id="2_c43u1"]
+[ext_resource type="PackedScene" uid="uid://cuk7miwwpk16l" path="res://Scenes/Run/ResourceSpawner.tscn" id="3_hx1pc"]
+[ext_resource type="PackedScene" uid="uid://cbpo34cfemvn8" path="res://Scenes/Run/HazardSpawner.tscn" id="4_gwv01"]
+[ext_resource type="PackedScene" uid="uid://bku853wu2culy" path="res://Scenes/UI/RunHUD.tscn" id="5_o1dam"]
+
+[node name="RunManager" type="Node"]
+script = ExtResource("1_8vj7g")
+PlayerPath = NodePath("Player")
+ResourceSpawnerPath = NodePath("ResourceSpawner")
+HazardSpawnerPath = NodePath("HazardSpawner")
+HudPath = NodePath("RunHUD")
+
+[node name="Player" parent="." instance=ExtResource("2_c43u1")]
+
+[node name="ResourceSpawner" parent="." instance=ExtResource("3_hx1pc")]
+
+[node name="HazardSpawner" parent="." instance=ExtResource("4_gwv01")]
+
+[node name="RunHUD" parent="." instance=ExtResource("5_o1dam")]

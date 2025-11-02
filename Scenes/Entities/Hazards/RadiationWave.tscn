@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://dyumwata3h58a"]
+
+[ext_resource type="Script" uid="uid://beeptyob7vb4j" path="res://Scripts/Entities/RadiationWave.cs" id="1_dwrdn"]
+
+[node name="RadiationWave" type="Node2D"]
+script = ExtResource("1_dwrdn")
+
+[node name="Line2D" type="Line2D" parent="."]

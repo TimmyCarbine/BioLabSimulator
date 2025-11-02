@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3 uid="uid://dg8x48j62wkyx"]
+
+[ext_resource type="Script" uid="uid://cblxslfqealb4" path="res://Scripts/Entities/PlayerController.cs" id="1_y1mtx"]
+
+[node name="Player" type="CharacterBody2D"]
+script = ExtResource("1_y1mtx")
+GlowSpritePath = NodePath("Glow")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+
+[node name="Glow" type="Node2D" parent="."]

@@ -10,6 +10,7 @@ public partial class RunHud : Control
     [Export] public NodePath ExtractButtonPath;
     [Export] public NodePath SummaryPanelPath;
     [Export] public NodePath SummaryTextPath;
+    [Export] public NodePath CloseSummaryPath;
 
     private Label _dna;
     private Label _cat;
@@ -18,6 +19,7 @@ public partial class RunHud : Control
     private Button _extract;
     private Control _summaryPanel;
     private RichTextLabel _summaryText;
+    private Button _closeSummary;
 
     [Signal] public delegate void ExtractPressedEventHandler();
 
@@ -35,6 +37,10 @@ public partial class RunHud : Control
         _countdown.Visible = false;
 
         _extract.Pressed += () => EmitSignal(SignalName.ExtractPressed);
+
+        _closeSummary = GetNodeOrNull<Button>(CloseSummaryPath);
+        if (_closeSummary != null)
+            _closeSummary.Pressed += () => _summaryPanel.Visible = false;
     }
 
     // --- Countdown phase ---

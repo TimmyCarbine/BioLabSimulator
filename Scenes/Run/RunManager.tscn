@@ -13,7 +13,7 @@ ResourceSpawnerPath = NodePath("ResourceSpawner")
 HazardSpawnerPath = NodePath("HazardSpawner")
 HudPath = NodePath("RunHUD")
 
-[node name="Player" parent="." instance=ExtResource("2_c43u1")]
+[node name="Player" parent="." groups=["player"] instance=ExtResource("2_c43u1")]
 
 [node name="ResourceSpawner" parent="." instance=ExtResource("3_hx1pc")]
 

@@ -1,10 +1,209 @@
-[gd_scene load_steps=2 format=3 uid="uid://bku853wu2culy"]
+[gd_scene load_steps=7 format=3 uid="uid://bku853wu2culy"]
 
 [ext_resource type="Script" uid="uid://dcirp5h321nib" path="res://Scripts/UI/RunHud.cs" id="1_4flic"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4flic"]
+content_margin_left = 15.0
+content_margin_top = 4.0
+content_margin_right = 15.0
+content_margin_bottom = 5.0
+bg_color = Color(0.09411765, 0.09411765, 0.10980392, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 2
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3myj0"]
+content_margin_left = 15.0
+content_margin_top = 4.0
+content_margin_right = 15.0
+content_margin_bottom = 5.0
+bg_color = Color(0.13888496, 0.13888496, 0.15928051, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.18039216, 0.9137255, 0.81960785, 0.60784316)
+corner_radius_top_left = 12
+corner_radius_top_right = 2
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a2xqm"]
+bg_color = Color(0.05490196, 0.05490196, 0.0627451, 0.72156864)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.18039216, 0.9137255, 0.81960785, 0.6)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o8ila"]
+content_margin_left = 15.0
+content_margin_top = 15.0
+content_margin_right = 15.0
+content_margin_bottom = 15.0
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(0.18039216, 0.9137255, 0.81960785, 0.4392157)
+border_blend = true
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d06oy"]
+content_margin_left = 15.0
+content_margin_top = 4.0
+content_margin_right = 15.0
+content_margin_bottom = 5.0
+bg_color = Color(0.09411765, 0.09411765, 0.10980392, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 2
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 2
+
 [node name="RunHUD" type="Control"]
 layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_4flic")
+DnaLabelPath = NodePath("TopBar/HBoxContainer/DnaLabel")
+CatalystLabelPath = NodePath("TopBar/HBoxContainer/CatalystLabel")
+TimerLabelPath = NodePath("TopBar/HBoxContainer/TimerLabel")
+CountdownLabelPath = NodePath("CountdownLabel")
+ExtractButtonPath = NodePath("ExtractMargin/ExtractButton")
+SummaryPanelPath = NodePath("SummaryPanel")
+SummaryTextPath = NodePath("SummaryPanel/SummaryGlow/VBox/SummaryText")
+CloseSummaryPath = NodePath("SummaryPanel/SummaryGlow/VBox/CloseSummary")
+
+[node name="TopBar" type="MarginContainer" parent="."]
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 23.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_right = 15
+
+[node name="HBoxContainer" type="HBoxContainer" parent="TopBar"]
+layout_mode = 2
+
+[node name="DnaLabel" type="Label" parent="TopBar/HBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.18039216, 0.9137255, 0.81960785, 1)
+text = "DNA: 0"
+
+[node name="HSpacerLeft" type="Control" parent="TopBar/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TimerLabel" type="Label" parent="TopBar/HBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8901961, 0.8901961, 0.8901961, 1)
+text = "90s"
+horizontal_alignment = 1
+
+[node name="HSpacerRight" type="Control" parent="TopBar/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CatalystLabel" type="Label" parent="TopBar/HBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6627451, 0.4117647, 0.9411765, 1)
+text = "Catalyst: 0"
+
+[node name="CountdownLabel" type="Label" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 96
+
+[node name="ExtractMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -63.0
+offset_top = -31.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="ExtractButton" type="Button" parent="ExtractMargin"]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_4flic")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3myj0")
+text = "Extract"
+
+[node name="SummaryPanel" type="Panel" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_a2xqm")
+
+[node name="SummaryGlow" type="Panel" parent="SummaryPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_o8ila")
+
+[node name="VBox" type="VBoxContainer" parent="SummaryPanel/SummaryGlow"]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -4.0
+offset_top = -6.0
+offset_right = 4.0
+offset_bottom = 6.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SummaryText" type="RichTextLabel" parent="SummaryPanel/SummaryGlow/VBox"]
+layout_mode = 2
+bbcode_enabled = true
+fit_content = true
+
+[node name="CloseSummary" type="Button" parent="SummaryPanel/SummaryGlow/VBox"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/normal = SubResource("StyleBoxFlat_d06oy")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3myj0")
+text = "Close
+"
